@@ -247,7 +247,7 @@
                 requestAnimationFrame(update);
             } else {
                 setTimeout(() => {
-                  window.location.href = '/produto/index.html' + location.search;
+                  window.location.href = 'produto.html' + location.search;
                 }, 500);
             }
         }
@@ -260,7 +260,7 @@
      <!-- BACK REDIRECT -->
 <script>
   var back_redirect_back_link =
-    "/produto/index.html" + location.search;
+    "produto.html" + location.search;
 
   history.pushState({}, "", location.href);
   history.pushState({}, "", location.href);
