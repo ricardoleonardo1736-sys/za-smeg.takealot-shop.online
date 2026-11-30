@@ -2284,7 +2284,7 @@
         </svg>
       </button>
 
-     <a
+ <a
   id="addToCartBtn"
   href="checkout.html?color=Black"
   class="add-btn"
@@ -2394,6 +2394,20 @@ const colorNameLabel = document.getElementById("colorNameLabel");
 const productTitle  = document.getElementById("productTitle");
 const addToCartBtn  = document.getElementById("addToCartBtn");
 
+function updateCheckoutLink(color) {
+  if (!addToCartBtn) return;
+
+  const params = new URLSearchParams(window.location.search);
+  params.delete("color");
+  const colorParam = "color=" + encodeURIComponent(color);
+  const trackingParams = params.toString();
+
+  addToCartBtn.href = "checkout.html?" + colorParam +
+    (trackingParams ? "&" + trackingParams : "");
+}
+
+updateCheckoutLink(selectedColor);
+
 function updateColor(color) {
   selectedColor = color;
   if(colorNameLabel) colorNameLabel.innerText = color;
@@ -2407,8 +2421,7 @@ function updateColor(color) {
     setActive(0);
   }
 
-  if(addToCartBtn)
-    addToCartBtn.href = "checkout.html?color=" + encodeURIComponent(color);
+  updateCheckoutLink(color);
 }
 
 document.querySelectorAll(".color-swatch").forEach(swatch => {
