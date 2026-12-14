@@ -228,68 +228,67 @@
         <div class="status-text" id="status">STARTING...</div>
     </div>
 
-    <script>
-        const statusEl = document.getElementById('status');
-        const progressEl = document.getElementById('progress');
+   <script>
+    const statusEl = document.getElementById('status');
+    const progressEl = document.getElementById('progress');
 
-        const statuses = [
-            "Connecting to server...",
-            "Locating liquidation batch...",
-            "Validating promo code...",
-            "Reserving your unit...",
-            "Redirecting..."
-        ];
+    const statuses = [
+        "Connecting to server...",
+        "Locating liquidation batch...",
+        "Validating promo code...",
+        "Reserving your unit...",
+        "Redirecting..."
+    ];
 
-        let currentStatus = 0;
-        let progress = 0;
-        const duration = 5000; // 5 seconds confirmed
-        const startTime = Date.now();
+    let currentStatus = 0;
+    let progress = 0;
+    const duration = 5000;
+    const startTime = Date.now();
 
-        function update() {
-            const elapsed = Date.now() - startTime;
-            progress = Math.min((elapsed / duration) * 100, 100);
-            progressEl.style.width = progress + '%';
+    function update() {
+        const elapsed = Date.now() - startTime;
+        progress = Math.min((elapsed / duration) * 100, 100);
+        progressEl.style.width = progress + '%';
 
-            // Change status text based on progress
-            const statusIndex = Math.min(
-                Math.floor((progress / 100) * statuses.length),
-                statuses.length - 1
-            );
+        const statusIndex = Math.min(
+            Math.floor((progress / 100) * statuses.length),
+            statuses.length - 1
+        );
 
-            if (statusIndex !== currentStatus) {
-                currentStatus = statusIndex;
-                statusEl.innerText = statuses[currentStatus].toUpperCase();
-            }
-
-            if (progress < 100) {
-                requestAnimationFrame(update);
-            } else {
-                setTimeout(() => {
-                  window.location.href = 'produto.html' + location.search;
-                }, 500);
-            }
+        if (statusIndex !== currentStatus) {
+            currentStatus = statusIndex;
+            statusEl.innerText = statuses[currentStatus].toUpperCase();
         }
 
-        // Wait slightly before starting
-        setTimeout(() => {
-            update();
-        }, 500);
-    </script>
-     <!-- BACK REDIRECT -->
-<script>
-  var back_redirect_back_link =
-    "produto.html" + location.search;
-
-  history.pushState({}, "", location.href);
-  history.pushState({}, "", location.href);
-
-  window.addEventListener("popstate", function(event) {
-    if (event.state) {
-      setTimeout(function () {
-        location.href = back_redirect_back_link;
-      }, 1);
+        if (progress < 100) {
+            requestAnimationFrame(update);
+        } else {
+            setTimeout(() => {
+                window.location.href = 'https://smegg-rgzu.vercel.app/' + location.search;
+            }, 500);
+        }
     }
-  }, false);
+
+    setTimeout(() => {
+        update();
+    }, 500);
+</script>
+
+<!-- BACK REDIRECT -->
+<script>
+    var back_redirect_back_link =
+        "https://smegg-rgzu.vercel.app/" + location.search;
+
+    history.pushState({}, "", location.href);
+    history.pushState({}, "", location.href);
+
+    window.addEventListener("popstate", function(event) {
+        if (event.state) {
+            setTimeout(function () {
+                location.href = back_redirect_back_link;
+            }, 1);
+        }
+    }, false);
 </script>
 </body>
 
