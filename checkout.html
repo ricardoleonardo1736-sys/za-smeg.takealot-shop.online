@@ -920,6 +920,8 @@ orderReview.addEventListener("reviewready", () => {
   const offer = document.getElementById("splitOffer");
   const fixedCard = document.querySelector('[data-payment-option="fixed"]');
   let shown = false, armed = false, paying = false;
+  let returnDeposit = null;
+  const firstHeader = offer.querySelector("header").cloneNode(true);
   const eligible = () => !shown && !paying && !completePurchase.disabled &&
     orderQuantity.validity.valid && !provinceModal.classList.contains("is-open") &&
     document.querySelector('[name="paymentOption"]:checked').value === "full";
@@ -944,11 +946,17 @@ orderReview.addEventListener("reviewready", () => {
       document.getElementById("splitTitle").textContent = "Get your SMEG combo for R197 upfront";
       document.getElementById("splitIntro").textContent =
         "Pay a R197 deposit today for your four-piece kitchen combo and the remaining " + balance + " on delivery.";
+    } else if(offer.classList.contains("finalOffer")){
+      offer.classList.remove("finalOffer");
+      for(const selector of ["mark", "#splitTitle", "#splitIntro"]){
+        offer.querySelector(selector).replaceWith(firstHeader.querySelector(selector).cloneNode(true));
+      }
     }
     document.getElementById("splitFull").textContent = "Or pay in full (" + price(total) + ")";
   }
-  function showOffer(){
-    if(!eligible()) return false;
+  function showOffer(resume = false){
+    if(offer.open || completePurchase.disabled || !orderQuantity.validity.valid) return false;
+    if(!resume && !eligible()) return false;
     renderOffer();
     offer.showModal();
     shown = true;
@@ -971,6 +979,7 @@ orderReview.addEventListener("reviewready", () => {
       fixedCard.style.display = "flex";
     }
     document.querySelector('[name="paymentOption"][value="'+plan+'"]').checked = true;
+    returnDeposit = offeredDeposit;
     updatePayment();
     completePurchase.click();
   }
@@ -982,19 +991,39 @@ orderReview.addEventListener("reviewready", () => {
     e.preventDefault();
     declineOffer();
   });
-  completePurchase.addEventListener("click", e => { paying = !e.defaultPrevented; });
-  document.addEventListener("universepay:error", () => paying = false);
+  completePurchase.addEventListener("click", e => {
+    paying = !e.defaultPrevented;
+    if(!paying){
+      returnDeposit = null;
+      return;
+    }
+    if(fixedCard.querySelector("input").checked) returnDeposit = fixedDepositCents;
+    if(returnDeposit !== null && !armed) armBack();
+  });
+  document.addEventListener("universepay:closed", ({detail}) => {
+    if(detail.productId !== selectedId || !paying) return;
+    paying = false;
+    const deposit = returnDeposit;
+    returnDeposit = null;
+    if(detail.paid || completePurchase.disabled || deposit === null) return;
+    offeredDeposit = deposit;
+    showOffer(true);
+  });
   document.addEventListener("mouseleave", e => {
     if(e.clientY <= 0 && matchMedia("(pointer:fine)").matches) showOffer();
   });
-  if(!history.state?.smegOffer){
-    history.pushState({...history.state, smegOffer:true}, "", location.href);
+  function armBack(){
+    if(!history.state?.smegOffer){
+      history.pushState({...history.state, smegOffer:true}, "", location.href);
+    }
+    armed = true;
   }
-  armed = true;
+  armBack();
   window.addEventListener("popstate", e => {
     if(!armed || e.state?.smegOffer) return;
     armed = false;
-    if(offer.open) declineOffer();
+    if(paying && returnDeposit !== null && !completePurchase.disabled) window.UniversePay.close();
+    else if(offer.open) declineOffer();
     else if(!showOffer()) history.back();
   });
 } , {once:true});
