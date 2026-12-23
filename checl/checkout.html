@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)
+    }(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1135023202767453');
+    fbq('track', 'PageView');
+    fbq('track', 'InitiateCheckout');
+  </script>
+
+  <script src="https://cdn.utmify.com.br/scripts/utms/latest.js" async defer></script>
+  <script>
+    window.pixelId = "6b14cd69f792265d30082f6a";
+    var a = document.createElement("script");
+    a.setAttribute("async", ""); a.setAttribute("defer", "");
+    a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+    document.head.appendChild(a);
+  </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout - SMEG 4-Piece Kitchen Appliance Combo</title>
+
+<style>
+:root{
+  --checkout-surface:#f6f7f8;
+  --checkout-border:#e5e7eb;
+  --checkout-muted:#555;
+  --checkout-radius:8px;
+  --checkout-padding:clamp(16px, 4vw, 32px);
+}
+*, *::before, *::after{ box-sizing:border-box; }
+html{
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden;
+  -webkit-text-size-adjust:100%;
+}
+body{
+  margin:0;
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background:var(--checkout-surface);
+  color:#111;
+}
+input, select, textarea, button{ max-width:100%; }
+
+/* TOPBAR COM LOGO */
+.topbar{
+  height:56px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-bottom:1px solid #eee;
+  position:sticky;
+  top:0;
+  background:#fff;
+  z-index:1000;
+}
+.logo-img{
+  height:28px;
+}
+
+.checkout{
+  max-width:880px;
+  margin-inline:auto;
+  padding:clamp(16px, 4vw, 32px) clamp(12px, 3vw, 24px) 40px;
+}
+.checkout-panel{
+  padding:var(--checkout-padding);
+  border:1px solid var(--checkout-border);
+  border-radius:var(--checkout-radius);
+  background:#fff;
+}
+.checkout h2{
+  margin:0 0 20px;
+  padding-bottom:16px;
+  border-bottom:1px solid var(--checkout-border);
+  font-size:22px;
+  font-weight:800;
+  line-height:1.25;
+}
+
+.type-tabs{ display:flex; margin-bottom:20px; }
+.tab{
+  min-height:44px;padding:0 18px;border-radius:var(--checkout-radius);
+  border:1px solid #1a73e8;background:#eaf3ff;
+  font-weight:700;color:#1a73e8;
+}
+
+.delivery-fields{ display:grid; gap:16px; }
+.field{ min-width:0; }
+.field label{ font-size:13px;font-weight:600;color:var(--checkout-muted);display:block;margin-bottom:6px; }
+.field input{
+  width:100%;min-height:44px;border:1px solid #ccd1d7;border-radius:6px;
+  font:inherit;padding:8px 12px;background:#fff;color:inherit;
+}
+.field input[readonly]{ cursor:pointer;background:#fafafa; }
+.address-search p{ margin:6px 0 0;color:var(--checkout-muted);font-size:13px; }
+.address-search p:empty{ display:none; }
+.address-suggestions{ margin:6px 0 0;padding:0;list-style:none;border:1px solid var(--checkout-border);border-radius:6px; }
+.address-suggestions li + li{ border-top:1px solid var(--checkout-border); }
+.address-suggestions button{
+  width:100%;padding:10px 12px;border:0;background:transparent;
+  color:inherit;font:inherit;text-align:left;cursor:pointer;
+}
+.address-suggestions button:hover{ background:#f4f9ff; }
+.checkout :is(input, button):focus-visible{
+  outline:2px solid #0b6ecb;
+  outline-offset:2px;
+}
+
+.save-btn{
+  margin-top:24px;width:100%;min-height:48px;
+  border-radius:999px;border:none;
+  background:#0b6ecb;color:white;
+  font-size:16px;font-weight:800;
+  cursor:pointer;
+}
+.save-btn.loading{ opacity:.8; pointer-events:none; }
+.save-btn.saved{ background:#2ecc71; }
+
+#orderReview{
+  display:none;
+  margin-top:20px;
+  scroll-margin-top:72px;
+}
+.review-delivery{ display:grid; gap:16px; line-height:1.5; }
+.review-delivery__block{ min-width:0; overflow-wrap:anywhere; }
+.review-delivery__label{ display:block;margin-bottom:6px;font-size:14px; }
+.review-delivery__detail{ color:var(--checkout-muted);font-size:14px; }
+.review-delivery__badge{
+  display:inline-block;padding:3px 8px;border-radius:6px;background:#eee;
+  font-size:12px;font-weight:700;
+}
+#orName{ margin-top:6px;font-weight:700; }
+.review-items, .payment-options, .payment-action{
+  margin-top:20px;
+  padding-top:20px;
+  border-top:1px solid var(--checkout-border);
+}
+.review-items__heading{ margin:0 0 12px;font-size:14px;color:var(--checkout-muted); }
+.payment-action > p{ margin:10px 0 0;text-align:center;color:var(--checkout-muted);font-size:13px; }
+#paymentError{ color:#9c2525; }
+#paymentError:empty{ display:none; }
+
+/* BOTÃO FINAL */
+.complete-btn{
+  width:100%;
+  min-height:50px;
+  padding:10px 16px;
+  border-radius:999px;
+  border:none;
+  background:#00a651;
+  color:white;
+  font-size:16px;
+  font-weight:900;
+  cursor:pointer;
+  display:none;
+}
+.complete-btn:active{
+  transform: scale(0.98);
+}
+
+/* Province modal */
+.province-modal{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.4);
+  display:none;z-index:3000;
+}
+.province-modal.is-open{ display:block; }
+
+.province-sheet{
+  position:absolute;left:0;right:0;bottom:0;
+  background:#fff;border-radius:16px 16px 0 0;
+  max-height:80vh;overflow:auto;
+  width:min(100%, 520px);margin-inline:auto;
+}
+.province-head{
+  text-align:center;font-size:18px;
+  font-weight:800;padding:14px;
+  border-bottom:1px solid #eee;
+}
+.province-item{
+  padding:16px;border-bottom:1px solid #eee;
+  font-size:16px;cursor:pointer;
+}
+.province-item:active{ background:#f2f2f2; }
+
+.product-summary{
+  display:flex;gap:12px;align-items:center;
+  border:1px solid var(--checkout-border);border-radius:var(--checkout-radius);
+  padding:clamp(10px, 2vw, 16px);margin-bottom:20px;background:#fafafa;
+}
+.review-items .product-summary{ margin-bottom:0; }
+.product-summary img{
+  width:68px;height:68px;object-fit:contain;background:#fff;
+  border-radius:8px;border:1px solid #eee;flex:0 0 auto;
+}
+.product-summary__info{ flex:1;min-width:0; }
+.product-summary__name{ font-size:15px;font-weight:700;color:#111;line-height:1.4; }
+.product-summary__meta{
+  display:block;
+  margin-top:6px;font-size:12px;font-weight:600;color:#555;
+}
+
+/* PAYMENT OPTIONS */
+.payment-options h3{
+  margin:0 0 6px;
+  font-size:18px;
+}
+.payment-options__intro{
+  margin:0 0 12px;
+  color:#666;
+  font-size:13px;
+  line-height:1.4;
+}
+.payment-option{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  padding:14px;
+  margin-top:10px;
+  border:1px solid #d8dce1;
+  border-radius:var(--checkout-radius);
+  background:#fff;
+  cursor:pointer;
+  transition:border-color .15s, background .15s;
+}
+.payment-option.is-selected{
+  border-color:#0b6ecb;
+  background:#f4f9ff;
+}
+.payment-option input{
+  width:20px;
+  height:20px;
+  margin:1px 0 0;
+  accent-color:#0b6ecb;
+  flex:0 0 auto;
+}
+.payment-option__content{
+  flex:1;
+  min-width:0;
+}
+.payment-option__top{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:4px 12px;
+  font-size:15px;
+  font-weight:800;
+}
+.payment-option__price{
+  color:#0b6ecb;
+  overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums;
+}
+.payment-option__description{
+  display:block;
+  margin-top:5px;
+  color:#666;
+  font-size:13px;
+  line-height:1.4;
+}
+.payment-balance{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:8px;
+  padding-top:8px;
+  border-top:1px solid #dbe9f7;
+  color:#333;
+  font-size:13px;
+  font-weight:700;
+}
+.payment-note{
+  margin:10px 2px 0;
+  color:#666;
+  font-size:12px;
+  line-height:1.4;
+}
+.order-quantity, .order-total{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:16px;
+  font-weight:700;
+}
+.quantity-stepper{
+  display:grid;
+  grid-template-columns:44px 56px 44px;
+  align-items:stretch;
+  border:1px solid #ccd1d7;
+  border-radius:var(--checkout-radius);
+  background:#fff;
+}
+.quantity-stepper button{
+  min-height:44px;
+  border:0;
+  background:#eaf3ff;
+  color:#0b6ecb;
+  font:inherit;
+  font-size:20px;
+  cursor:pointer;
+}
+.quantity-stepper button:first-child{ border-radius:7px 0 0 7px; }
+.quantity-stepper button:last-child{ border-radius:0 7px 7px 0; }
+.quantity-stepper button:disabled{ background:#f6f7f8;color:#676d75;cursor:default; }
+.quantity-stepper input{
+  width:100%;
+  padding:0 4px;
+  border:0;
+  border-inline:1px solid #ccd1d7;
+  font:inherit;
+  text-align:center;
+  appearance:textfield;
+}
+.quantity-stepper input::-webkit-inner-spin-button,
+.quantity-stepper input::-webkit-outer-spin-button{
+  appearance:none;
+  margin:0;
+}
+.order-total{
+  padding:12px 14px;
+  background:var(--checkout-surface);
+  border:1px solid var(--checkout-border);
+  border-radius:var(--checkout-radius);
+}
+#orderTotal{ font-size:18px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere; }
+@media (min-width:640px){
+  .delivery-fields{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  .field--wide{ grid-column:1 / -1; }
+  .review-delivery{ grid-template-columns:repeat(2, minmax(0, 1fr));gap:16px 24px; }
+  .review-delivery__block--wide{ grid-column:1 / -1; }
+}
+@media (max-width:380px){
+  .product-summary img{ width:54px;height:54px; }
+  .payment-option{ gap:8px;padding:12px; }
+}
+@media (max-width:639px){
+  .topbar{ height:48px; }
+  .logo-img{ height:23px; }
+  .checkout{ padding:8px 8px 24px; }
+  .checkout-panel{ padding:14px 12px; border-radius:7px; }
+  .checkout h2{ margin-bottom:13px;padding-bottom:11px;font-size:19px; }
+  .product-summary{ gap:9px;padding:8px;margin-bottom:12px; }
+  .product-summary img{ width:58px;height:58px; }
+  .product-summary__name{ font-size:13px;line-height:1.25; }
+  .product-summary__meta{ margin-top:3px;font-size:11px; }
+  .type-tabs{ margin-bottom:12px; }
+  .tab{ min-height:38px;padding-inline:14px;font-size:13px; }
+  .delivery-fields{ gap:10px; }
+  .field label{ margin-bottom:4px;font-size:12px; }
+  .field{ width:100%;scroll-margin-top:62px; }
+  .field input{
+    width:100%;
+    min-width:0;
+    min-height:42px;
+    padding:7px 10px;
+    font-size:16px;
+  }
+  .save-btn{ margin-top:16px;min-height:44px;font-size:14px; }
+  #orderReview{ margin-top:12px; }
+  .review-delivery{ gap:10px;line-height:1.35; }
+  .review-delivery__label{ margin-bottom:3px;font-size:13px; }
+  .review-delivery__detail{ font-size:12px; }
+  .review-items,.payment-options,.payment-action{ margin-top:14px;padding-top:14px; }
+  .review-items__heading{ margin-bottom:8px;font-size:12px; }
+  .order-quantity,.order-total{ margin-top:11px;font-size:13px; }
+  .quantity-stepper{ grid-template-columns:38px 48px 38px; }
+  .quantity-stepper button{ min-height:38px; }
+  .quantity-stepper input{ font-size:16px; }
+  .order-total{ padding:9px 11px; }
+  #orderTotal{ font-size:16px; }
+  .payment-options h3{ font-size:16px; }
+  .payment-options__intro{ margin-bottom:8px;font-size:12px; }
+  .payment-option{ gap:8px;padding:10px;margin-top:7px; }
+  .payment-option__top{ font-size:13px; }
+  .payment-option__description,.payment-balance{ font-size:11px; }
+  .complete-btn{ min-height:46px;font-size:14px; }
+}
+</style>
+</head>
+
+<body>
+<noscript><img width="1" height="1" alt="" style="display:none"
+  src="https://www.facebook.com/tr?id=1135023202767453&amp;ev=PageView&amp;noscript=1"></noscript>
+
+<!-- TOPBAR COM LOGO -->
+<div class="topbar">
+  <img src="logo-takealot.svg" alt="takealot.com" class="logo-img">
+</div>
+
+<main class="checkout">
+
+<section class="checkout-panel" aria-labelledby="deliveryDetailsTitle">
+<h2 id="deliveryDetailsTitle">Delivery Details</h2>
+
+<div class="product-summary">
+  <img id="summaryImg" src="smeg-cream.jpg" alt="SMEG 4-piece kitchen appliance combo">
+  <div class="product-summary__info">
+    <div class="product-summary__name" data-product-name>SMEG 4-Piece Kitchen Appliance Combo</div>
+    <div class="product-summary__meta">
+      <span id="summaryDetails">Toaster • Blender • Stand Mixer • Kettle</span>
+    </div>
+    <div class="product-summary__meta" data-colour-row>Colour: <span id="summaryColour">Cream</span></div>
+    <div class="product-summary__meta" data-product-item>Item SMEG-4PC-COMBO · R997</div>
+  </div>
+</div>
+
+<div class="type-tabs">
+  <button class="tab" type="button">Residential</button>
+</div>
+
+<form id="deliveryForm" autocomplete="on">
+<div class="delivery-fields">
+<div class="field"><label for="fName">Recipient Name</label><input id="fName" autocomplete="shipping name" required></div>
+<div class="field"><label for="fEmail">Email Address</label><input id="fEmail" type="email" autocomplete="shipping email" required></div>
+<div class="field field--wide"><label for="fPhone">Recipient Mobile Number</label><input id="fPhone" type="tel" autocomplete="shipping tel" required></div>
+<div class="field field--wide address-search">
+  <label for="fStreet">Street Address</label>
+  <input id="fStreet" autocomplete="shipping address-line1" placeholder="Start typing the street number and name" aria-describedby="addressSearchStatus">
+  <ul id="addressSuggestions" class="address-suggestions" aria-label="Address suggestions" hidden></ul>
+  <p id="addressAttribution" hidden>Address search by Photon · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></p>
+  <p id="addressSearchStatus" role="status"></p>
+</div>
+<div class="field"><label for="fBuilding">Complex / Building</label><input id="fBuilding" autocomplete="shipping address-line2"></div>
+<div class="field"><label for="fSuburb">Suburb</label><input id="fSuburb" autocomplete="shipping address-level3"></div>
+<div class="field"><label for="fCity">City / Town</label><input id="fCity" autocomplete="shipping address-level2"></div>
+
+<div class="field">
+  <label for="provinceInput">Province</label>
+  <input id="provinceInput" placeholder="Select" readonly>
+</div>
+
+<div class="field"><label for="fPostal">Postal Code</label><input id="fPostal" inputmode="numeric" autocomplete="shipping postal-code"></div>
+</div>
+
+<button class="save-btn" id="openPayment" type="submit">
+  <span id="saveText">Save</span>
+  <span id="saveLoader" style="display:none;">Saving...</span>
+  <span id="saveDone" style="display:none;">Saved ✓</span>
+</button>
+</form>
+</section>
+
+<!-- ORDER REVIEW -->
+<section id="orderReview" class="checkout-panel" aria-labelledby="orderReviewTitle">
+<h2 id="orderReviewTitle">Order Review</h2>
+
+<div class="review-delivery">
+  <div class="review-delivery__block">
+    <strong class="review-delivery__label">Delivery Method</strong>
+    <div class="review-delivery__detail">Delivery</div>
+  </div>
+  <div class="review-delivery__block">
+    <strong class="review-delivery__label">Delivery Address</strong>
+    <span class="review-delivery__badge">RESIDENTIAL</span>
+    <div id="orName"></div>
+    <div class="review-delivery__detail" id="orAddress"></div>
+    <div class="review-delivery__detail"><span id="orPerson"></span> — <span id="orPhone"></span></div>
+  </div>
+  <div class="review-delivery__block review-delivery__block--wide">
+    <strong class="review-delivery__label" id="orDeliveryDate"></strong>
+    <div class="review-delivery__detail">Next Business Day Delivery • Free</div>
+  </div>
+</div>
+
+<section class="review-items" aria-labelledby="reviewItemsTitle">
+<h3 class="review-items__heading" id="reviewItemsTitle">Items for Delivery</h3>
+<div class="product-summary">
+  <img id="reviewProductImg" src="smeg-cream.jpg" alt="SMEG 4-piece kitchen appliance combo">
+  <div id="orProductName" class="product-summary__info">
+    <div class="product-summary__name" data-product-name>SMEG 4-Piece Kitchen Appliance Combo</div>
+    <div class="product-summary__meta" data-colour-row>Colour: <span id="reviewColour">Cream</span></div>
+    <div class="product-summary__meta" data-product-item>Item SMEG-4PC-COMBO · R997</div>
+  </div>
+</div>
+
+<div class="order-quantity">
+  <label for="orderQuantity">Quantity</label>
+  <div class="quantity-stepper">
+    <button id="decreaseQuantity" type="button" aria-label="Decrease quantity" disabled>−</button>
+    <input id="orderQuantity" type="number" inputmode="numeric" min="1" step="1" value="1" required>
+    <button id="increaseQuantity" type="button" aria-label="Increase quantity">+</button>
+  </div>
+</div>
+
+<label class="payment-option" id="warrantyOption">
+  <input id="extendedWarranty" type="checkbox">
+  <span class="payment-option__content">
+    <span class="payment-option__top">
+      <span>Add extended warranty</span>
+      <span class="payment-option__price">R99.00 per order</span>
+    </span>
+    <span class="payment-option__description" id="warrantyText">One charge covers the complete four-piece combo in this order.</span>
+  </span>
+</label>
+
+<div class="order-total" aria-live="polite">
+  <span>Order total</span>
+  <span id="orderTotal">R997.00</span>
+</div>
+</section>
+
+<section class="payment-options" aria-labelledby="paymentOptionsTitle">
+  <h3 id="paymentOptionsTitle">Payment Option</h3>
+  <p class="payment-options__intro">Choose how you would like to pay for your order.</p>
+
+  <label class="payment-option is-selected" data-payment-option="full">
+    <input type="radio" name="paymentOption" value="full" checked>
+    <span class="payment-option__content">
+      <span class="payment-option__top">
+        <span>Full payment</span>
+        <span class="payment-option__price" id="fullPrice">R997.00</span>
+      </span>
+      <span class="payment-option__description">Pay the total amount now.</span>
+    </span>
+  </label>
+
+  <label class="payment-option" data-payment-option="partial">
+    <input type="radio" name="paymentOption" value="partial">
+    <span class="payment-option__content">
+      <span class="payment-option__top">
+        <span>Partial payment (35% deposit)</span>
+        <span class="payment-option__price" id="depositPrice">R348.95</span>
+      </span>
+      <span class="payment-option__description">Pay a 35% deposit now and the remaining amount upon delivery.</span>
+      <span class="payment-balance">
+        <span>Balance on delivery</span>
+        <span id="deliveryBalance">R648.05</span>
+      </span>
+    </span>
+  </label>
+
+  <p class="payment-note" id="paymentNote">You will pay R997.00 securely online.</p>
+</section>
+
+<form class="payment-action" id="loonpayForm">
+<input id="loonpayEmail" type="email" name="email" hidden required>
+<input id="loonpayAmount" type="hidden" name="amount" value="997.00">
+<button
+  class="complete-btn"
+  id="completePurchase"
+  type="button"
+  data-loonpay-checkout="ffa4dfea-23c5-4a42-8343-cd18c722c59e"
+  data-email-field="#loonpayEmail"
+  data-amount-field="#loonpayAmount"
+  data-amount="997.00"
+>
+  Pay Full Amount — R997.00
+</button>
+<p id="paymentError" role="alert"></p>
+</form>
+</section>
+
+</main>
+
+<!-- Province Modal -->
+<div class="province-modal" id="provinceModal">
+  <div class="province-sheet">
+    <div class="province-head">Province</div>
+    <div class="province-item">Eastern Cape</div>
+    <div class="province-item">Free State</div>
+    <div class="province-item">Gauteng</div>
+    <div class="province-item">KwaZulu-Natal</div>
+    <div class="province-item">Limpopo</div>
+    <div class="province-item">Mpumalanga</div>
+    <div class="province-item">Northern Cape</div>
+    <div class="province-item">North West</div>
+    <div class="province-item">Western Cape</div>
+  </div>
+</div>
+
+<script>
+const reviewProductImg = document.getElementById("reviewProductImg");
+const summaryImg       = document.getElementById("summaryImg");
+const checkoutColours = {
+  cream: { name: "Cream", src: "smeg-cream.jpg" },
+  blue: { name: "Blue", src: "smeg-blue.jpg" },
+  green: { name: "Mint Green", src: "smeg-mint.jpg" },
+  pink: { name: "Pink", src: "smeg-pink.jpg" },
+  black: { name: "Black", src: "smeg-black.jpg" }
+};
+
+// Produtos vendidos por este checkout (?product=). Sem parâmetro = SMEG.
+// checkout: ID do checkout LoonPay de cada produto.
+const SMEG_CHECKOUT = "ffa4dfea-23c5-4a42-8343-cd18c722c59e";
+const checkoutProducts = {
+  smeg: {
+    name: "SMEG 4-Piece Kitchen Appliance Combo",
+    details: "Toaster • Blender • Stand Mixer • Kettle",
+    item: "SMEG-4PC-COMBO",
+    priceCents: 99700,
+    warranty: "One charge covers the complete four-piece combo in this order.",
+    checkout: SMEG_CHECKOUT
+  },
+  tv: {
+    name: '55" 4K UHD Smart TV',
+    details: "HDR • Netflix & YouTube • Wi-Fi",
+    item: "TV-55-4K",
+    image: "tv.jpg",
+    priceCents: 149700,
+    warranty: "Extended cover for the TV in this order.",
+    checkout: SMEG_CHECKOUT
+  },
+  laptop: {
+    name: 'HP 15.6" Laptop · 16GB RAM · 512GB SSD',
+    details: "Intel Core i5 • Full HD • Windows 11",
+    item: "HP-15-I5",
+    image: "computador.png",
+    priceCents: 199700,
+    warranty: "Extended cover for the laptop in this order.",
+    checkout: SMEG_CHECKOUT
+  },
+  iphone: {
+    name: "Apple iPhone 14 · 128GB",
+    details: '6.1" display • Dual camera • 5G',
+    item: "IPHONE-14-128",
+    image: "iphone-14.png",
+    priceCents: 249700,
+    warranty: "Extended cover for the iPhone in this order.",
+    checkout: SMEG_CHECKOUT
+  }
+};
+const checkoutParams = new URLSearchParams(window.location.search);
+const checkoutProduct = checkoutProducts[checkoutParams.get("product")] || checkoutProducts.smeg;
+const priceLabel = `R${(checkoutProduct.priceCents / 100).toLocaleString("en-US")}`;
+
+document.title = `Checkout - ${checkoutProduct.name}`;
+document.querySelectorAll("[data-product-name]").forEach(el => el.textContent = checkoutProduct.name);
+document.querySelectorAll("[data-product-item]").forEach(el => el.textContent = `Item ${checkoutProduct.item} · ${priceLabel}`);
+document.getElementById("summaryDetails").textContent = checkoutProduct.details;
+document.getElementById("warrantyText").textContent = checkoutProduct.warranty;
+document.getElementById("completePurchase").dataset.loonpayCheckout = checkoutProduct.checkout;
+
+if(checkoutProduct.image){
+  document.querySelectorAll("[data-colour-row]").forEach(el => el.style.display = "none");
+  [summaryImg, reviewProductImg].forEach(img => {
+    img.src = checkoutProduct.image;
+    img.alt = checkoutProduct.name;
+  });
+} else {
+  const checkoutColour = checkoutColours[checkoutParams.get("colour")] || checkoutColours.cream;
+  [summaryImg, reviewProductImg].forEach(img => {
+    img.src = checkoutColour.src;
+    img.alt = `SMEG 4-piece kitchen appliance combo in ${checkoutColour.name.toLowerCase()}`;
+  });
+  document.getElementById("summaryColour").textContent = checkoutColour.name;
+  document.getElementById("reviewColour").textContent = checkoutColour.name;
+}
+
+// Province
+provinceInput.onclick = ()=> provinceModal.classList.add("is-open");
+
+document.querySelectorAll(".province-item").forEach(item=>{
+  item.onclick = ()=>{
+    provinceInput.value = item.innerText;
+    provinceModal.classList.remove("is-open");
+  }
+});
+
+provinceModal.onclick = e=>{
+  if(e.target === provinceModal)
+    provinceModal.classList.remove("is-open");
+}
+
+// Save + Review
+const buyerEmail = document.getElementById("fEmail");
+const loonpayEmail = document.getElementById("loonpayEmail");
+const loonpayAmount = document.getElementById("loonpayAmount");
+const buyerFields = [fName, buyerEmail, fPhone];
+const deliveryForm = document.getElementById("deliveryForm");
+const addressFields = [fStreet, document.getElementById("fBuilding"), document.getElementById("fSuburb")];
+const savedFieldIds = ["fName", "fEmail", "fPhone", "fStreet", "fBuilding", "fSuburb", "fCity", "provinceInput", "fPostal"];
+
+try {
+  const saved = JSON.parse(localStorage.getItem("deliveryDetails") || "{}");
+  savedFieldIds.forEach(id => {
+    const field = document.getElementById(id);
+    if(!field.value && typeof saved[id] === "string") field.value = saved[id];
+  });
+} catch {}
+
+function validateBuyer(){
+  return buyerFields.every(field => {
+    field.value = field.value.trim();
+    return field.reportValidity();
+  });
+}
+
+deliveryForm.addEventListener("submit", event => {
+  event.preventDefault();
+  if(openPayment.classList.contains("loading")) return;
+  if(!validateBuyer()) return;
+
+  try {
+    localStorage.setItem("deliveryDetails", JSON.stringify(
+      Object.fromEntries(savedFieldIds.map(id => [id, document.getElementById(id).value.trim()]))
+    ));
+  } catch {}
+
+  openPayment.classList.add("loading");
+  saveText.style.display="none";
+  saveLoader.style.display="inline";
+
+  setTimeout(()=>{
+
+    saveLoader.style.display="none";
+    saveDone.style.display="inline";
+    openPayment.classList.remove("loading");
+    openPayment.classList.add("saved");
+
+    const name = fName.value;
+    const phone = fPhone.value;
+    const street = fStreet.value;
+    const city = fCity.value;
+    const postal = fPostal.value;
+    const prov = provinceInput.value;
+
+    orName.innerText = street || "Home";
+    orAddress.innerText = [...addressFields.map(field => field.value.trim()), city, prov, postal]
+      .filter(Boolean).join(", ");
+    orPerson.innerText = name;
+    orPhone.innerText = phone;
+
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate()+1);
+    const months=["January","February","March","April","May","June","July","August","September","October","November","December"];
+    orDeliveryDate.innerText =
+      `Delivery by ${tomorrow.getDate()} ${months[tomorrow.getMonth()]} ${tomorrow.getFullYear()}`;
+
+    orderReview.style.display="block";
+
+    // MOSTRAR BOTÃO FINAL
+    completePurchase.style.display = "block";
+
+    orderReview.scrollIntoView({behavior:"smooth"});
+
+  },3000);
+});
+const UNIT_PRICE_CENTS = checkoutProduct.priceCents;
+const WARRANTY_PRICE_CENTS = 9900;
+const orderQuantity = document.getElementById("orderQuantity");
+const decreaseQuantity = document.getElementById("decreaseQuantity");
+const increaseQuantity = document.getElementById("increaseQuantity");
+const extendedWarranty = document.getElementById("extendedWarranty");
+const warrantyOption = document.getElementById("warrantyOption");
+const orderTotal = document.getElementById("orderTotal");
+const fullPrice = document.getElementById("fullPrice");
+const depositPrice = document.getElementById("depositPrice");
+const deliveryBalance = document.getElementById("deliveryBalance");
+const paymentOptions = Array.from(document.querySelectorAll("[data-payment-option]"));
+const paymentNote = document.getElementById("paymentNote");
+const paymentError = document.getElementById("paymentError");
+
+function updatePayment(){
+  paymentError.textContent = "";
+  warrantyOption.classList.toggle("is-selected", extendedWarranty.checked);
+  const partial = paymentOptions.some(card =>
+    card.dataset.paymentOption === "partial" && card.querySelector("input").checked
+  );
+  paymentOptions.forEach(card => {
+    card.classList.toggle("is-selected", card.querySelector("input").checked);
+  });
+
+  const quantity = orderQuantity.valueAsNumber;
+  decreaseQuantity.disabled = !(quantity > 1);
+  const warranty = extendedWarranty.checked ? WARRANTY_PRICE_CENTS : 0;
+  const total = quantity * UNIT_PRICE_CENTS + warranty;
+  orderQuantity.setCustomValidity("");
+  if(orderQuantity.validity.valid && !Number.isSafeInteger(total * 35)){
+    orderQuantity.setCustomValidity("Enter a smaller quantity.");
+  }
+
+  const valid = orderQuantity.validity.valid;
+  const deposit = Math.round(total * 35 / 100);
+  const money = cents => valid ? `R${(cents / 100).toFixed(2)}` : "—";
+  orderTotal.textContent = fullPrice.textContent = money(total);
+  depositPrice.textContent = money(deposit);
+  deliveryBalance.textContent = money(total - deposit);
+
+  const dueNow = partial ? deposit : total;
+  const dueNowAmount = valid ? (dueNow / 100).toFixed(2) : "";
+  const label = partial ? "Pay 35% Deposit" : "Pay Full Amount";
+  loonpayAmount.value = dueNowAmount;
+  completePurchase.dataset.amount = dueNowAmount;
+  completePurchase.textContent = valid ? `${label} — ${money(dueNow)}` : label;
+  paymentNote.textContent = !valid ? "Enter a whole quantity of at least 1." : partial
+    ? `Pay ${money(deposit)} now. The remaining ${money(total - deposit)} is due upon delivery.`
+    : `You will pay ${money(total)} securely online.`;
+  return dueNow;
+}
+
+paymentOptions.forEach(card => {
+  card.querySelector("input").addEventListener("change", updatePayment);
+});
+orderQuantity.addEventListener("input", updatePayment);
+decreaseQuantity.addEventListener("click", () => {
+  orderQuantity.stepDown();
+  updatePayment();
+});
+increaseQuantity.addEventListener("click", () => {
+  orderQuantity.stepUp();
+  updatePayment();
+});
+extendedWarranty.addEventListener("change", updatePayment);
+updatePayment();
+
+completePurchase.onclick = event => {
+  updatePayment();
+  loonpayEmail.value = buyerEmail.value.trim();
+  try { localStorage.setItem("buyerEmail", loonpayEmail.value); } catch {}
+  if(!orderQuantity.reportValidity() || !validateBuyer()){
+    event.preventDefault();
+    event.stopPropagation();
+    paymentError.textContent = "Check your order and contact details before continuing.";
+  }
+};
+</script>
+
+<!-- LoonPay Checkout Popup: Smeg 3-Piece Breakfast Set 2-Slice Toaster, 1.7L Kettle & Blender - Black -->
+<script src="https://universepay.online/loonpay-checkout.js" async></script>
+<script>
+(() => {
+  const suggestions = document.getElementById("addressSuggestions");
+  const attribution = document.getElementById("addressAttribution");
+  const status = document.getElementById("addressSearchStatus");
+  const fields = {
+    street: document.getElementById("fStreet"),
+    building: document.getElementById("fBuilding"),
+    suburb: document.getElementById("fSuburb"),
+    city: document.getElementById("fCity"),
+    province: document.getElementById("provinceInput"),
+    postal: document.getElementById("fPostal")
+  };
+  const provinces = Array.from(document.querySelectorAll(".province-item"), item => item.textContent.trim());
+
+  let timer;
+  let request;
+
+  function clearSuggestions(){
+    clearTimeout(timer);
+    request?.abort();
+    suggestions.replaceChildren();
+    suggestions.hidden = true;
+    attribution.hidden = true;
+  }
+
+  async function searchAddresses(query){
+    const controller = new AbortController();
+    request = controller;
+    const url = new URL("https://photon.komoot.io/api/");
+    url.search = new URLSearchParams({q: query, countrycode: "ZA", limit: "6"});
+    try {
+      const response = await fetch(url, {signal: controller.signal, credentials: "omit"});
+      if(!response.ok) throw new Error("Address search unavailable");
+      const {features} = await response.json();
+      if(controller.signal.aborted || fields.street.value.trim() !== query) return;
+
+      for(const {properties: address} of features){
+        if(address.countrycode !== "ZA") continue;
+        const street = address.street || (address.type === "street" ? address.name : "");
+        if(!street) continue;
+
+        const line = [address.housenumber, street].filter(Boolean).join(" ");
+        const city = address.city || address.town || address.village || "";
+        const suburb = address.locality || address.suburb || address.district || "";
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = [line, suburb, city, address.state, address.postcode].filter(Boolean).join(", ");
+        button.onclick = () => {
+          const typedNumber = query.match(/^\d+[a-z]?(?=\s)/i)?.[0];
+          fields.street.value = [address.housenumber || typedNumber, street].filter(Boolean).join(" ");
+          fields.building.value = "";
+          fields.suburb.value = suburb;
+          fields.city.value = city;
+          fields.province.value = provinces.find(province =>
+            province.toLowerCase() === address.state?.toLowerCase()
+          ) || "";
+          fields.postal.value = address.postcode || "";
+          clearSuggestions();
+          status.textContent = "Check the address details and add any missing information.";
+          fields.street.focus();
+        };
+        item.append(button);
+        suggestions.append(item);
+      }
+      const hasResults = suggestions.childElementCount > 0;
+      suggestions.hidden = !hasResults;
+      attribution.hidden = !hasResults;
+      status.textContent = hasResults ? "Choose an address suggestion." : "No matches. Add your city or enter the details manually.";
+    } catch {
+      if(!controller.signal.aborted){
+        status.textContent = "Address search is unavailable. You can enter the details manually.";
+      }
+    }
+  }
+
+  fields.street.addEventListener("input", () => {
+    clearSuggestions();
+    status.textContent = "";
+    const query = fields.street.value.trim();
+    if(query.length >= 5 && /[a-z]/i.test(query)){
+      timer = setTimeout(() => searchAddresses(query), 600);
+    }
+  });
+  fields.street.addEventListener("keydown", event => {
+    if(suggestions.hidden) return;
+    if(event.key === "ArrowDown" || event.key === "Enter"){
+      event.preventDefault();
+      suggestions.querySelector("button")?.focus();
+    }
+  });
+  fields.street.closest(".address-search").addEventListener("keydown", event => {
+    if(event.key === "Escape"){
+      clearSuggestions();
+      status.textContent = "";
+      fields.street.focus();
+    }
+  });
+})();
+</script>
+</body>
+</html>
+
+

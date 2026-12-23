@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt">
 <head>
- <!-- Facebook Pixel Code -->
+  <!-- Facebook Pixel Code -->
   <script>
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -13,7 +13,7 @@
     }(window, document,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
 
-    fbq('init', '1238580704010895');
+    fbq('init', '1135023202767453');
     fbq('track', 'PageView');
     fbq('track', 'ViewContent');
   </script>
@@ -29,7 +29,7 @@
   ></script>
   <!-- END UTMIFY -->
   <script>
-  window.pixelId = "69f3308425c7d3cc4f8da0a2";
+  window.pixelId = "6b14cd69f792265d30082f6a";
   var a = document.createElement("script");
   a.setAttribute("async", "");
   a.setAttribute("defer", "");
@@ -39,11 +39,12 @@
 
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Smeg 3-Piece Breakfast Set: 2-Slice Toaster, 1.7L Kettle & Blender - Black</title>
+  <title>SMEG 4-Piece Kitchen Appliance Combo</title>
 
   <style>
     :root{
       --topbar-height: 56px;
+      --black-friday-accent: #63b3ff;
       --border: #e8e8e8;
       --text: #111;
       --muted: #7a7a7a;
@@ -160,27 +161,54 @@
       background: #fff;
     }
 
-    /* badge “27% OFF” */
-    .badge-off{
+    /* Premium combo badge */
+    .combo-badge{
       position: absolute;
       left: 12px;
       top: 12px;
-      background: var(--blue);
-      color: #fff;
-      font-weight: 700;
-      font-size: 13px;
-      line-height: 1.05;
-      padding: 10px 10px;
-      border-radius: 6px;
-      text-align: center;
-      width: 58px;
+      min-width: 132px;
+      padding: 11px 14px 11px 17px;
+      overflow: hidden;
+      border: 1px solid rgba(11,110,203,.15);
+      border-radius: 12px;
+      background: rgba(255,255,255,.94);
+      box-shadow: 0 8px 24px rgba(22,44,68,.14);
+      color: #17212b;
+      text-align: left;
+      backdrop-filter: blur(8px);
     }
-    .badge-off span{
+
+    .combo-badge::before{
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 5px;
+      background: linear-gradient(180deg, #63b3ff, #0b6ecb);
+    }
+
+    .combo-badge__eyebrow{
       display: block;
-      font-size: 12px;
+      margin-bottom: 3px;
+      color: #637181;
+      font-size: 10px;
       font-weight: 800;
-      letter-spacing: .2px;
-      margin-top: 2px;
+      letter-spacing: .8px;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .combo-badge strong{
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .combo-badge strong span{
+      color: var(--blue);
+      font-size: 24px;
+      font-weight: 900;
     }
 
     /* botão expand (canto superior direito sobre imagem) */
@@ -1588,19 +1616,21 @@
   }
   .ta-info:active{ transform: scale(.98); }
 
-  .footer-banner{
-  width: 100%;
-  background: #fff;
-  padding: 8px 0;
-  border-top: 1px solid #e8e8e8;
+.black-friday-price-label{
+  margin: 0 0 6px;
+  color: #171717;
+  font-size: .875rem;
+  font-weight: 800;
+  text-transform: uppercase;
 }
 
-.footer-banner img{
-  display: block;
-  width: 100%;
-  max-width: 420px;   /* igual ao mobile do Takealot */
-  margin: 0 auto;
-  height: auto;
+.black-friday-savings{
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--black-friday-accent);
+  color: #171717;
+  font-size: .875rem;
+  font-weight: 700;
 }
 
 .subtitle{
@@ -1621,32 +1651,141 @@
   font-weight: 400;
 }
 
+.colour-picker{
+  margin: 18px 0 6px;
+}
 
-/* ===== COLOR SELECTOR ===== */
-.color-selector{ margin: 12px 0 6px; }
-.color-selector > label{ font-size:13px;color:#666;font-weight:600;display:block;margin-bottom:8px; }
-.color-options{ display:flex;gap:10px;flex-wrap:wrap;align-items:center; }
-.color-swatch{
-  width:64px;height:64px;border-radius:8px;cursor:pointer;
-  border:2px solid #e0e0e0;
-  overflow:hidden;
-  transition:border-color .2s, transform .15s, box-shadow .2s;
-  background:#f5f5f5;
+.colour-picker__title{
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #333;
 }
-.color-swatch img{
-  width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;
+
+.colour-picker__title span{
+  font-weight: 500;
+  color: var(--muted);
 }
-.color-swatch.selected{
-  border-color:#0b6ecb;
-  box-shadow:0 0 0 2px #0b6ecb;
-  transform:scale(1.06);
+
+.colour-options{
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  max-width: 500px;
+  gap: 10px;
 }
-.color-name-label{ margin-top:8px;font-size:14px;font-weight:700;color:#111; }
+
+.colour-option{
+  min-width: 0;
+  padding: 2px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.colour-option img{
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+
+.colour-option.is-selected{
+  border-color: var(--blue);
+}
+
+.colour-option:focus-visible{
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+@media (max-width: 520px){
+  :root{ --topbar-height: 48px; }
+
+  .topbar{ padding-inline: 10px; }
+  .logo-img{ height: 23px; }
+  .topbar__left, .topbar__right{ min-width: 64px; gap: 9px; }
+  .icon-btn{ width: 25px; height: 25px; }
+  .icon{ width: 19px; height: 19px; }
+
+  .hero{ padding: 6px 8px 4px; }
+  .hero__img{ height: 245px; }
+  .combo-badge{
+    left: 7px;
+    top: 7px;
+    min-width: 106px;
+    padding: 8px 10px 8px 13px;
+    border-radius: 9px;
+  }
+  .combo-badge__eyebrow{ font-size: 8px; }
+  .combo-badge strong{ gap: 4px; font-size: 12px; }
+  .combo-badge strong span{ font-size: 19px; }
+  .btn-expand{ right: 7px; top: 7px; width: 30px; height: 30px; }
+  .dots{ gap: 8px; padding-top: 6px; }
+  .dot{ width: 8px; height: 8px; }
+
+  .info{ padding: 7px 10px 0; }
+  .title{ font-size: 20px; }
+  .share-btn{ width: 30px; height: 30px; margin-top: 0; }
+  .subtitle{ font-size: 13px; }
+  .rating{ font-size: 13px; }
+  .colour-picker{ margin: 11px 0 3px; }
+  .colour-picker__title{ margin-bottom: 6px; font-size: 13px; }
+  .colour-options{ gap: 7px; }
+  .colour-option{ padding: 0; }
+
+  .single-price{ padding: 9px 10px 0; }
+  .price-row{ padding-bottom: 9px; }
+  .main-price .price{ font-size: 32px; }
+  .main-price .currency{ font-size: 19px; }
+  .est-delivery{ margin-top: 7px; gap: 5px; font-size: 12px; }
+
+  .takealotmore{ padding: 8px 10px; }
+  .takealotmore-box{ padding: 9px 8px; border-radius: 9px; }
+  .takealotmore-text{ font-size: 12px; }
+  .takealotmore .credit-card,
+  .takealotmore .reward-row{ display: none; }
+
+  .ta-stock{ padding: 8px 10px; }
+  .ta-stock__head{ margin-bottom: 4px; }
+  .ta-stock__title{ font-size: 17px; }
+  .ta-stock__link{ font-size: 12px; }
+  .ta-stock__row{
+    grid-template-columns: 22px 1fr;
+    gap: 7px;
+    padding: 7px 0;
+  }
+  .ta-ico, .ta-ico svg{ width: 19px; height: 19px; }
+  .ta-stock__text{ font-size: 12px; }
+  .ta-info{ display: none; }
+
+  .desc-section, .pi-section{ padding: 4px 10px 0; }
+  .desc-title, .pi-title{ margin: 10px 0 7px; font-size: 16px; }
+  .desc-content{ font-size: 13px; line-height: 1.4; }
+  .desc-box.is-collapsed .desc-content{ max-height: 120px; }
+  .pi-row{ min-height: 36px; grid-template-columns: 38% 62%; }
+  .pi-key, .pi-val{ padding: 8px; font-size: 12px; }
+  .pi-table > .pi-row:nth-child(n+3){ display: none; }
+
+  .rv-preview{ padding: 8px 10px; }
+  .rv-preview-head{ margin-bottom: 7px; }
+  .rv-preview-title{ font-size: 16px; }
+  .rv-preview-meta{ font-size: 12px; gap: 5px; }
+  .rv-card{ padding: 9px; }
+  .rv-snippet{ font-size: 12px; margin-bottom: 5px; }
+
+  .bottom-bar{ padding: 7px 10px; }
+  .add-btn{ min-height: 44px; }
+}
+
 
   </style>
 </head>
 
 <body>
+  <noscript><img width="1" height="1" alt="" style="display:none"
+    src="https://www.facebook.com/tr?id=1135023202767453&amp;ev=PageView&amp;noscript=1"></noscript>
+
   <!-- ETAPA 1: TOP BAR -->
   <header class="topbar" aria-label="Top Bar">
     <div class="topbar__left">
@@ -1684,11 +1823,11 @@
   <div class="wrap">
     <section class="hero" aria-label="Product hero">
       <div class="hero__imgbox">
-        <img id="productImage" class="hero__img" src="p1.png" alt="Product image" />
+        <img id="productImage" class="hero__img" src="smeg-cream.jpg" alt="SMEG 4-piece kitchen appliance combo in cream" />
 
-        <div class="badge-off" aria-label="Discount badge">
-          UP TO 74%
-          <span>OFF</span>
+        <div class="combo-badge" aria-label="Complete set with four appliances">
+          <span class="combo-badge__eyebrow">Complete set</span>
+          <strong><span>4</span> appliances</strong>
         </div>
 
         <button class="btn-expand" id="expandBtn" aria-label="Expand image">
@@ -1702,17 +1841,17 @@
       </div>
 
       <div class="dots" aria-label="Image carousel indicators">
-        <button class="dot is-active" data-index="0" aria-label="Image 1"></button>
-        <button class="dot" data-index="1" aria-label="Image 2"></button>
-        <button class="dot" data-index="2" aria-label="Image 3"></button>
-        <button class="dot" data-index="3" aria-label="Image 4"></button>
-        <button class="dot" data-index="4" aria-label="Image 5"></button>
+        <button type="button" class="dot is-active" data-index="0" aria-label="Cream combo" aria-pressed="true"></button>
+        <button type="button" class="dot" data-index="1" aria-label="Toaster" aria-pressed="false"></button>
+        <button type="button" class="dot" data-index="2" aria-label="Blender" aria-pressed="false"></button>
+        <button type="button" class="dot" data-index="3" aria-label="Stand mixer" aria-pressed="false"></button>
+        <button type="button" class="dot" data-index="4" aria-label="Kettle" aria-pressed="false"></button>
       </div>
     </section>
 
     <section class="info" aria-label="Product info">
       <div class="title-row">
-        <h1 id="productTitle" class="title">Smeg 3-Piece Breakfast Set 2-Slice Toaster, 1.7L Kettle & Blender - Black</h1>
+        <h1 id="productTitle" class="title">SMEG 4-Piece Kitchen Appliance Combo</h1>
 
         <button class="share-btn" aria-label="Share">
           <svg class="share-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1725,56 +1864,37 @@
         </button>
       </div>
 
-      <p class="subtitle subtitle-brand">SMEG ZA </p>
-<p class="subtitle subtitle-desc">Black Stainless Steel Kettle and Toaster Combo</p>
+      <p class="subtitle subtitle-brand">SMEG</p>
+      <p class="subtitle subtitle-desc">Iconic 50's-style kitchen set with a toaster, blender, stand mixer and kettle</p>
+
+      <div class="colour-picker" aria-labelledby="colourPickerTitle">
+        <p class="colour-picker__title" id="colourPickerTitle">Choose colour: <span id="selectedColourName">Cream</span></p>
+        <div class="colour-options" role="group" aria-label="Available colours">
+          <button type="button" class="colour-option" data-colour="black" aria-label="Black" aria-pressed="false"><img src="smeg-black.jpg" alt=""></button>
+          <button type="button" class="colour-option is-selected" data-colour="cream" aria-label="Cream" aria-pressed="true"><img src="smeg-cream.jpg" alt=""></button>
+          <button type="button" class="colour-option" data-colour="blue" aria-label="Blue" aria-pressed="false"><img src="smeg-blue.jpg" alt=""></button>
+          <button type="button" class="colour-option" data-colour="green" aria-label="Mint Green" aria-pressed="false"><img src="smeg-mint.jpg" alt=""></button>
+          <button type="button" class="colour-option" data-colour="pink" aria-label="Pink" aria-pressed="false"><img src="smeg-pink.jpg" alt=""></button>
+        </div>
+      </div>
 
       <div class="rating" aria-label="Rating and reviews">
         <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12 17.3l-6.18 3.73 1.64-7.03L2 9.24l7.19-.62L12 2l2.81 6.62 7.19.62-5.46 4.76 1.64 7.03z"></path>
         </svg>
-        <strong>4.8</strong>
-        <a class="reviews-link" href="#" aria-label="Reviews link">3899 Reviews</a>
+        <strong>4.7</strong>
+        <a class="reviews-link" href="#" aria-label="Reviews link">6 Reviews</a>
       </div>
-
-      <div class="color-selector">
-        <label>Colour</label>
-        <div class="color-options">
-          <div class="color-swatch selected" data-color="Black"       title="Black">
-            <img src="p1.png" alt="Black">
-          </div>
-          <div class="color-swatch" data-color="Cream"       title="Cream">
-            <img src="91eYg.jpg" alt="Cream">
-          </div>
-          <div class="color-swatch" data-color="Pastel Blue" title="Pastel Blue">
-            <img src="MV1XU.jpg" alt="Pastel Blue">
-          </div>
-          <div class="color-swatch" data-color="Pink"        title="Pink">
-            <img src="v40kB.jpg" alt="Pink">
-          </div>
-          <div class="color-swatch" data-color="Mint Green"  title="Mint Green">
-            <img src="WhatsApp Image 2026-06-11 at 00.57.51.jpeg" alt="Mint Green">
-          </div>
-        </div>
-        <div class="color-name-label" id="colorNameLabel">Black</div>
-      </div>
-  </div>
+    </section>
 
  <!-- PRICE (apenas 1 preço) -->
 <section class="single-price" aria-label="Price and delivery">
   <div class="price-row">
     <div class="price-left">
+      <p class="black-friday-price-label">Summer deal</p>
       <div class="main-price">
         <span class="currency">R</span>
-        <span class="price">597</span>
-      </div>
-
-      <div class="was-price">
-        <span class="was">R4,999</span>
-        <svg class="info-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="9"></circle>
-          <path d="M12 10v6"></path>
-          <path d="M12 7h.01"></path>
-        </svg>
+        <span class="price" id="productPrice">997</span>
       </div>
 
       <div class="est-delivery">
@@ -1787,10 +1907,11 @@
       <!-- aqui entra data dinâmica ou "Get It Tomorrow!" -->
       <div class="delivery-inline">
   <span class="delivery-range" id="singleDeliveryRange">Get It Tomorrow!</span>
-  <a class="tcs" href="#">T&Cs Apply</a>
+  <a class="tcs" href="#">T&amp;Cs Apply</a>
 </div>
 
   </div>
+</div>
 </section>
 
 
@@ -1800,7 +1921,6 @@
     <span class="takealotmore-text">
       FREE DELIVERY WITH <strong>TAKEALOTMORE</strong>
     </span>
-      </div>
   </div>
 
   <div class="card credit-card" aria-label="takealot credit">
@@ -1809,8 +1929,7 @@
     </div>
 
     <p class="credit-text">
-      Buy using <strong>takealot.credit</strong> for <strong>R 49</strong> p/m x <strong>12</strong><br>
-      months and get <strong>1%</strong> of your purchase back*.
+      Check payment options with <strong>takealot.credit</strong>.
     </p>
 
     <div class="credit-more">
@@ -1828,7 +1947,6 @@
         <span class="reward-name-accent">e</span>Bucks
       </div>
     </div>
-    <div class="reward-value">eB71,900</div>
   </div>
 
   <div class="card reward-row" aria-label="Discovery Miles">
@@ -1839,7 +1957,6 @@
         <span class="miles-bottom">MILES</span>
       </div>
     </div>
-    <div class="reward-value">71,990</div>
   </div>
 </section>
 
@@ -1919,7 +2036,7 @@
           <path d="M3 10h18"></path>
         </svg>
       </span>
-      <span class="ta-stock__text">6-Month Limited Warranty.</span>
+      <span class="ta-stock__text">12-Month Limited Warranty.</span>
       <button class="ta-info" type="button" aria-label="More info"><span>i</span></button>
     </li>
   </ul>
@@ -1931,45 +2048,22 @@
 
   <div class="desc-box" id="descBox">
     <div class="desc-content" id="descContent">
-      <p>
-        The Smeg KLF03BLSA 1.7 L Retro Kettle and TSF01BLSA Retro 2 Slice Toaster Set in Black combines iconic 50’s style design with exceptional everyday performance. With irresistible soft curves and timeless retro aesthetics, this matching set is designed to take centre stage on any kitchen countertop while delivering outstanding functionality and quality.
-      </p>
-
-      <p class="desc-subhead">1.7 Litre 3D Logo Kettle</p>
+      <p>Bring SMEG's iconic 50's-style design to your kitchen with this coordinated four-piece appliance combo. The set combines everyday essentials in a matching premium finish.</p>
 
       <p class="desc-subhead">Features:</p>
       <ul class="desc-list">
-        <li>Auto shut-off.</li>
-        <li>Removable stainless steel limescale filter.</li>
-        <li>Soft touch opening lid.</li>
-        <li>Concealed heating element.</li>
-      </ul>
-
-      <p class="desc-subhead">2 Slice Toaster</p>
-      <p>
-        Thanks to Smeg’s 50’s Style small appliances collection, personalising your kitchen with a touch of fabulous retro design has never been easier. Expertly crafted to combine good looks with exceptional functionality, this toaster delivers reliable performance while adding character to your kitchen.
-      </p>
-
-      <p class="desc-subhead">Multi-Functional:</p>
-      <ul class="desc-list">
-        <li>3 pre-set programmes: Reheat, Defrost and Bagel.</li>
-        <li>Reheat function to warm toast or continue toasting.</li>
-        <li>Defrost function for frozen bread straight from the freezer.</li>
-        <li>Bagel function browns one side without toasting the other.</li>
-        <li>Removable stainless steel crumb tray for easy cleaning.</li>
-      </ul>
-
-      <p class="desc-subhead">Precision Toasting:</p>
-      <ul class="desc-list">
-        <li>6 browning levels for customised toasting.</li>
-        <li>2 extra-wide 36mm slots.</li>
-        <li>Automatic self-centering racks for even toasting results.</li>
+        <li>Four matching SMEG countertop appliances.</li>
+        <li>Distinctive retro-inspired curves and chrome-tone details.</li>
+        <li>Complete set for breakfast, drinks, baking and everyday food preparation.</li>
+        <li>Designed to create a coordinated look across your kitchen counter.</li>
       </ul>
 
       <p class="desc-subhead">What's in the box</p>
       <p>
-        1 x Smeg KLF03BLSA Retro 1.7 L Kettle - Black<br>
-        1 x Smeg TSF01BLSA Retro 2 Slice Toaster - Black
+        1 x SMEG 2-Slice Toaster<br>
+        1 x SMEG Blender<br>
+        1 x SMEG Stand Mixer<br>
+        1 x SMEG Kettle
       </p>
     </div>
 
@@ -1991,23 +2085,19 @@
       <div class="pi-key">Categories</div>
       <div class="pi-val pi-links">
         <a href="#">Home &amp; Kitchen</a> /<br>
-        <a href="#">Small Kitchen Appliances</a> /<br>
-        <a href="#">Kettles</a><br><br>
-        <a href="#">Home &amp; Kitchen</a> /<br>
-        <a href="#">Small Kitchen Appliances</a> /<br>
-        <a href="#">Coffee &amp; Tea</a> /<br>
-        <a href="#">Kettles</a>
+        <a href="#">Kitchen Appliances</a> /<br>
+        <a href="#">Small Appliances</a>
       </div>
     </div>
 
     <div class="pi-row">
       <div class="pi-key">Brand</div>
-      <div class="pi-val pi-links"><a href="#">Smeg</a></div>
+      <div class="pi-val pi-links"><a href="#">SMEG</a></div>
     </div>
 
     <div class="pi-row">
-      <div class="pi-key">Capacity</div>
-      <div class="pi-val">1.7 L</div>
+      <div class="pi-key">Model</div>
+      <div class="pi-val">50's Style 4-Piece Combo</div>
     </div>
   </div>
 
@@ -2030,66 +2120,59 @@
           <div class="pi-key">Categories</div>
           <div class="pi-val pi-links">
             <a href="#">Home &amp; Kitchen</a> /<br>
-            <a href="#">Small Kitchen Appliances</a> /<br>
-            <a href="#">Kettles</a><br><br>
-            <a href="#">Home &amp; Kitchen</a> /<br>
-            <a href="#">Small Kitchen Appliances</a> /<br>
-            <a href="#">Coffee &amp; Tea</a> /<br>
-            <a href="#">Kettles</a>
+            <a href="#">Kitchen Appliances</a> /<br>
+            <a href="#">Small Appliances</a>
           </div>
         </div>
 
         <div class="pi-row">
           <div class="pi-key">Brand</div>
-          <div class="pi-val pi-links"><a href="#">Smeg</a></div>
+          <div class="pi-val pi-links"><a href="#">SMEG</a></div>
         </div>
 
         <div class="pi-row">
-          <div class="pi-key">Power</div>
-          <div class="pi-val">220.0 W</div>
-        </div>
-
-        <div class="pi-row">
-          <div class="pi-key">Capacity</div>
-          <div class="pi-val">1.7 L</div>
-        </div>
-
-        <div class="pi-row">
-          <div class="pi-key">Warranty</div>
-          <div class="pi-val">Limited (12 months)</div>
+          <div class="pi-key">Item Number</div>
+          <div class="pi-val">SMEG-4PC-COMBO</div>
         </div>
 
         <div class="pi-row">
           <div class="pi-key">Model</div>
-          <div class="pi-val">KLF03BLSA + TSF01BLSA</div>
+          <div class="pi-val">50's Style 4-Piece Combo</div>
         </div>
 
         <div class="pi-row">
-          <div class="pi-key">Kitchen Appliance Type</div>
-          <div class="pi-val">Kettle</div>
+          <div class="pi-key">Set Size</div>
+          <div class="pi-val">4 appliances</div>
         </div>
 
         <div class="pi-row">
-          <div class="pi-key">Electric Kettle Material</div>
-          <div class="pi-val">Stainless Steel</div>
+          <div class="pi-key">Appliances Included</div>
+          <div class="pi-val">Toaster • Blender • Stand Mixer • Kettle</div>
+        </div>
+
+        <div class="pi-row">
+          <div class="pi-key">Product Type</div>
+          <div class="pi-val">Kitchen Appliance Combo</div>
+        </div>
+
+        <div class="pi-row">
+          <div class="pi-key">Style</div>
+          <div class="pi-val">SMEG 50's Style</div>
         </div>
 
         <div class="pi-row">
           <div class="pi-key">Basic Colours</div>
-          <div class="pi-val">Black</div>
+          <div class="pi-val">Cream, Blue, Mint Green, Pink or Black</div>
         </div>
 
         <div class="pi-row">
           <div class="pi-key">What's in the box</div>
           <div class="pi-val">
-            1 x Smeg KLF03BLSA Retro 1.7 L Kettle - Black<br>
-            1 x Smeg TSF01BLSA Retro 2 Slice Toaster - Black
+            1 x 2-Slice Toaster<br>
+            1 x Blender<br>
+            1 x Stand Mixer<br>
+            1 x Kettle
           </div>
-        </div>
-
-        <div class="pi-row">
-          <div class="pi-key">Barcode</div>
-          <div class="pi-val">630979258004</div>
         </div>
 
       </div>
@@ -2110,8 +2193,8 @@
 
     <div class="rv-preview-meta">
       <span class="rv-star">★</span>
-      <span class="rv-score">4.8</span>
-      <span class="rv-count">3899 reviews</span>
+      <span class="rv-score">4.7</span>
+      <span class="rv-count">6 reviews</span>
     </div>
   </div>
 
@@ -2126,13 +2209,13 @@
         <span class="rv-mini-score">5</span>
         <span class="rv-mini-paren">(</span>
         <span class="rv-mini-like">👍</span>
-        <span class="rv-mini-likecount">1133</span>
+        <span class="rv-mini-likecount">4</span>
         <span class="rv-mini-paren">)</span>
       </div>
     </div>
 
     <div class="rv-snippet">
-    I absolutely love this Smeg kettle and toaster set. The retro design looks stunning in my kitchen and the quality feels premium. The kettle boils very fast and the toaster browns evenly. Worth every cent.
+    Beautiful matching set. All four appliances look fantastic together on the counter.
   </div>
 
     <a href="#" class="rv-readmore" id="rvOpenFromReadMore">Read More</a>
@@ -2147,13 +2230,13 @@
 <div class="rv-page" id="rvPage" aria-hidden="true">
   <div class="rv-topbar">
     <button class="rv-back" id="rvClose" aria-label="Back">←</button>
-    <div class="rv-top-title">Smeg 2 Slice Toaster and 1.7L...</div>
+    <div class="rv-top-title">SMEG 4-Piece Kitchen Combo...</div>
     <div class="rv-top-spacer"></div>
   </div>
 
   <div class="rv-summary">
     <div class="rv-summary-left">
-      <div class="rv-big">4.8</div>
+      <div class="rv-big">4.7</div>
     </div>
 
     <div class="rv-summary-mid">
@@ -2163,7 +2246,7 @@
     </div>
 
     <div class="rv-summary-right">
-      <div class="rv-total">3899 Reviews</div>
+      <div class="rv-total">6 Reviews</div>
     </div>
   </div>
 
@@ -2171,31 +2254,31 @@
     <div class="rv-bar-row">
       <div class="rv-bar-left">5 <span class="rv-bar-star">★</span></div>
       <div class="rv-bar-track"><div class="rv-bar-fill rv5"></div></div>
-      <div class="rv-bar-num">2734</div>
+      <div class="rv-bar-num">5</div>
     </div>
 
     <div class="rv-bar-row">
       <div class="rv-bar-left">4 <span class="rv-bar-star">★</span></div>
       <div class="rv-bar-track"><div class="rv-bar-fill rv4"></div></div>
-      <div class="rv-bar-num">795</div>
+      <div class="rv-bar-num">1</div>
     </div>
 
     <div class="rv-bar-row">
       <div class="rv-bar-left">3 <span class="rv-bar-star">★</span></div>
       <div class="rv-bar-track"><div class="rv-bar-fill rv3"></div></div>
-      <div class="rv-bar-num">284</div>
+      <div class="rv-bar-num">0</div>
     </div>
 
     <div class="rv-bar-row">
       <div class="rv-bar-left">2 <span class="rv-bar-star">★</span></div>
       <div class="rv-bar-track"><div class="rv-bar-fill rv2"></div></div>
-      <div class="rv-bar-num">140</div>
+      <div class="rv-bar-num">0</div>
     </div>
 
     <div class="rv-bar-row">
       <div class="rv-bar-left">1 <span class="rv-bar-star">★</span></div>
       <div class="rv-bar-track"><div class="rv-bar-fill rv1"></div></div>
-      <div class="rv-bar-num">12</div>
+      <div class="rv-bar-num">0</div>
     </div>
 
     <a href="#" class="rv-write">Write Review</a>
@@ -2215,7 +2298,7 @@
       </div>
       <div class="rv-item-sub">(Reviewed on day of purchase)</div>
       <div class="rv-item-text">
-     I absolutely love this Smeg kettle and toaster set. The retro design looks stunning in my kitchen and the quality feels premium. The kettle boils very fast and the toaster browns evenly. Worth every cent.
+     Beautiful matching set. All four appliances look fantastic together on the counter.
     </div>
     </div>
 
@@ -2228,7 +2311,7 @@
       <div class="rv-item-sub">(Reviewed 15 days after purchase)</div>
       <div class="rv-item-text">
       Perfect.<br><br>
-     Beautiful and powerful appliances. The kettle heats water quickly and quietly, and the toaster gives perfect golden toast every time. It also adds a classy touch to my countertop.
+     Great value for a complete SMEG set. Everything arrived carefully packed.
     </div>
     </div>
 
@@ -2240,8 +2323,8 @@
       </div>
       <div class="rv-item-sub">(Reviewed 7 days after purchase)</div>
       <div class="rv-item-text">
-        Perfect, ideal for home use <br><br>
-      This combo is stylish, durable and easy to use. I get compliments from everyone who visits my home. Definitely one of the best kitchen upgrades I’ve made.
+      Perfect for our kitchen.<br><br>
+      The matching retro design makes the whole counter look polished and coordinated.
     </div>
     </div>
 
@@ -2253,7 +2336,7 @@
       </div>
       <div class="rv-item-sub">(Reviewed 14 days after purchase)</div>
       <div class="rv-item-text">
-     Excellent performance and elegant design. The toaster settings are accurate and the kettle capacity is perfect for my family. I’m very satisfied with this purchase.
+     The toaster, blender, mixer and kettle are a brilliant everyday combination. Delivery was quick.
     </div>
     </div>
 
@@ -2265,7 +2348,7 @@
       </div>
       <div class="rv-item-sub">(Reviewed 7 days after purchase)</div>
       <div class="rv-item-text">
-     I love how solid and well-made both appliances feel. They work flawlessly and make my mornings so much easier. Highly recommended.
+     Lovely finish and very easy to use. The four-piece bundle was exactly what we wanted.
     </div>
     </div>
   </div>
@@ -2284,9 +2367,9 @@
         </svg>
       </button>
 
- <a
+     <a
   id="addToCartBtn"
-  href="checkout.html?color=Black"
+  href="checkout.html"
   class="add-btn"
   aria-label="Add to Cart"
   target="_blank"
@@ -2306,29 +2389,62 @@
   <!-- Modal fullscreen -->
   <div class="modal" id="modal">
     <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
-    <img id="modalImg" src="p1.png" alt="Expanded product image">
+    <img id="modalImg" src="smeg-cream.jpg" alt="Expanded SMEG 4-piece kitchen appliance combo">
   </div>
-
-  <!-- TAKEALOT CREDIT IMAGE BANNER -->
-<div class="footer-banner">
-  <img 
-    src="takealot-credit.png" 
-    alt="takealot.credit shop now pay later" 
-    loading="lazy"
-  >
-</div>
-
 
   <script>
 
-
     // ===== Carousel (dots + swipe) =====
-const images = ["p1.png","p2.png","p3.png","p4.png","p5.png"];
+const colourChoices = {
+  cream: { name: "Cream", src: "smeg-cream.jpg" },
+  blue: { name: "Blue", src: "smeg-blue.jpg" },
+  green: { name: "Mint Green", src: "smeg-mint.jpg" },
+  pink: { name: "Pink", src: "smeg-pink.jpg" },
+  black: { name: "Black", src: "smeg-black.jpg" }
+};
+
+let selectedColour = "cream";
+const appliances = [
+  ["toaster", "two-slice toaster"],
+  ["blender", "countertop blender"],
+  ["mixer", "stand mixer"],
+  ["kettle", "electric kettle"]
+];
+let images = [];
 
 const productImage = document.getElementById("productImage");
 const dots = Array.from(document.querySelectorAll(".dots .dot"));
 
 let currentIndex = 0;
+
+const colourButtons = Array.from(document.querySelectorAll("[data-colour]"));
+const selectedColourName = document.getElementById("selectedColourName");
+const addToCartBtn = document.getElementById("addToCartBtn");
+
+function chooseColour(colour){
+  const choice = colourChoices[colour];
+  if(!choice) return;
+
+  selectedColour = colour;
+  images = [
+    { src: choice.src, alt: `SMEG 4-piece kitchen appliance combo in ${choice.name.toLowerCase()}` },
+    ...appliances.map(([type, label]) => ({
+      src: `smeg-${type}-${colour}.png`,
+      alt: `${choice.name} SMEG ${label}`
+    }))
+  ];
+  dots[0].setAttribute("aria-label", choice.name + " combo");
+  selectedColourName.textContent = choice.name;
+  addToCartBtn.href = `checkout.html?colour=${encodeURIComponent(colour)}`;
+
+  colourButtons.forEach(button => {
+    const isSelected = button.dataset.colour === colour;
+    button.classList.toggle("is-selected", isSelected);
+    button.setAttribute("aria-pressed", String(isSelected));
+  });
+
+  setActive(0);
+}
 
 function setActive(index){
   if(!productImage) return;
@@ -2336,16 +2452,23 @@ function setActive(index){
   // normaliza o index
   currentIndex = (index + images.length) % images.length;
 
-  productImage.src = images[currentIndex];
+  const selectedImage = images[currentIndex];
+  productImage.src = selectedImage.src;
+  productImage.alt = selectedImage.alt;
 
   // dots
-  dots.forEach((d, i) => d.classList.toggle("is-active", i === currentIndex));
+  dots.forEach((dot, i) => {
+    const isActive = i === currentIndex;
+    dot.classList.toggle("is-active", isActive);
+    dot.setAttribute("aria-pressed", String(isActive));
+  });
 
   // mantém modal em sync se estiver aberto
   const modal = document.getElementById("modal");
   const modalImg = document.getElementById("modalImg");
   if(modal && modalImg && modal.classList.contains("is-open")){
-    modalImg.src = images[currentIndex];
+    modalImg.src = selectedImage.src;
+    modalImg.alt = selectedImage.alt;
   }
 }
 
@@ -2356,6 +2479,12 @@ dots.forEach(dot => {
     if(!Number.isNaN(i)) setActive(i);
   });
 });
+
+colourButtons.forEach(button => {
+  button.addEventListener("click", () => chooseColour(button.dataset.colour));
+});
+
+chooseColour(selectedColour);
 
 // swipe no mobile (arrastar na imagem)
 const box = document.querySelector(".hero__imgbox");
@@ -2380,58 +2509,6 @@ if(box){
 // inicializa
 setActive(0);
 
-// ===== Color selector =====
-const colorImageSets = {
-  "Black":       ["p1.png","p2.png","p3.png","p4.png","p5.png"],
-  "Cream":       ["91eYg.jpg","91eYg.jpg","91eYg.jpg","91eYg.jpg","91eYg.jpg"],
-  "Pastel Blue": ["MV1XU.jpg","MV1XU.jpg","MV1XU.jpg","MV1XU.jpg","MV1XU.jpg"],
-  "Pink":        ["v40kB.jpg","v40kB.jpg","v40kB.jpg","v40kB.jpg","v40kB.jpg"],
-  "Mint Green":  ["WhatsApp Image 2026-06-11 at 00.57.51.jpeg","WhatsApp Image 2026-06-11 at 00.57.51.jpeg","WhatsApp Image 2026-06-11 at 00.57.51.jpeg","WhatsApp Image 2026-06-11 at 00.57.51.jpeg","WhatsApp Image 2026-06-11 at 00.57.51.jpeg"],
-};
-
-let selectedColor = "Black";
-const colorNameLabel = document.getElementById("colorNameLabel");
-const productTitle  = document.getElementById("productTitle");
-const addToCartBtn  = document.getElementById("addToCartBtn");
-
-function updateCheckoutLink(color) {
-  if (!addToCartBtn) return;
-
-  const params = new URLSearchParams(window.location.search);
-  params.delete("color");
-  const colorParam = "color=" + encodeURIComponent(color);
-  const trackingParams = params.toString();
-
-  addToCartBtn.href = "checkout.html?" + colorParam +
-    (trackingParams ? "&" + trackingParams : "");
-}
-
-updateCheckoutLink(selectedColor);
-
-function updateColor(color) {
-  selectedColor = color;
-  if(colorNameLabel) colorNameLabel.innerText = color;
-
-  if(productTitle)
-    productTitle.innerText =
-      "Smeg 3-Piece Breakfast Set 2-Slice Toaster, 1.7L Kettle & Blender - " + color;
-
-  if(colorImageSets[color]) {
-    images.splice(0, images.length, ...colorImageSets[color]);
-    setActive(0);
-  }
-
-  updateCheckoutLink(color);
-}
-
-document.querySelectorAll(".color-swatch").forEach(swatch => {
-  swatch.addEventListener("click", () => {
-    document.querySelectorAll(".color-swatch").forEach(s => s.classList.remove("selected"));
-    swatch.classList.add("selected");
-    updateColor(swatch.dataset.color);
-  });
-});
-
     // === Expand modal ===
     const expandBtn = document.getElementById("expandBtn");
     const modal = document.getElementById("modal");
@@ -2440,7 +2517,8 @@ document.querySelectorAll(".color-swatch").forEach(swatch => {
 
     if(expandBtn && modal && modalImg){
   expandBtn.addEventListener("click", () => {
-    modalImg.src = productImage ? productImage.src : images[0];
+    modalImg.src = images[currentIndex].src;
+    modalImg.alt = images[currentIndex].alt;
     modal.classList.add("is-open");
   });
 }
@@ -2542,7 +2620,7 @@ document.addEventListener("keydown", (e) => {
 
 
 // default selecionado (igual ao print)
-selectOffer(0);
+if(offerCards.length) selectOffer(0);
 
     // Inicial
     setActive(0);
